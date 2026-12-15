@@ -25,7 +25,7 @@ A tiny Windows utility that makes closing or minimizing selected apps hide them 
 
 ## 使用
 
-1. 下载 Releases 里的 `AppTrayManager.exe`（或按下方说明自行编译），双击运行
+1. 下载仓库根目录的 `AppTrayManager.exe`（或按下方说明自行编译），双击运行
 2. 打开你想守护的程序（或点左下角「添加程序…」手动选 exe）
 3. 在列表里把该程序的「后台守护」开关打开
 4. 之后点它的 × 或最小化 → 窗口消失，托盘出现该程序的图标，进程继续运行
