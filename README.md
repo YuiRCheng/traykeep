@@ -1,5 +1,3 @@
-[English](README.md) | [简体中文](README.zh-CN.md)
-
 # TrayKeep
 
 A tiny Windows utility that adds a switch to selected apps: **clicking × or minimizing hides them to the system tray and keeps them running** instead of quitting.
