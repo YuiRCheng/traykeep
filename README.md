@@ -16,7 +16,7 @@ Single exe, .NET Framework 4.x (built into Windows), no installer.
 - **Per-app tray icons**: each guarded app gets its own tray icon; double-click to restore, right-click to restore / really quit
 - **List management**: shows running apps and window titles, with search (app name / exe name / window title) and filters (all / enabled / running / hidden)
 - **Restore all hidden windows**: panel button or a custom global hotkey
-- **More**: launch-at-sign-in toggle, English/Chinese UI, dark/light theme; the manager's own × also only hides to the tray (double-click the tray icon to reopen)
+- **More**: launch-at-sign-in toggle, English/Chinese UI, theme: follow system / light / dark; the manager's own × also only hides to the tray (double-click the tray icon to reopen)
 - Config is stored in `%APPDATA%\AppTrayManager\config.json`; no network functionality whatsoever
 
 ## Requirements
@@ -109,7 +109,7 @@ traykeep/
 - **每个应用独立托盘图标**：双击恢复窗口；右键恢复 / 真正退出
 - **列表管理**：显示正在运行的应用与窗口标题，支持搜索（应用名 / exe 名 / 窗口标题）和筛选（全部 / 已启用 / 运行中 / 已隐藏）
 - **一键恢复所有隐藏窗口**：面板按钮或自定义全局热键
-- **其他**：开机自启开关、中英语界面、深浅色主题；管理器自己的 × 也只是隐藏到托盘（双击托盘图标重新打开）
+- **其他**：开机自启开关、中英语界面、主题跟随系统 / 浅色 / 深色；管理器自己的 × 也只是隐藏到托盘（双击托盘图标重新打开）
 - 配置保存在 `%APPDATA%\AppTrayManager\config.json`；完全没有任何网络功能
 
 ## 环境要求

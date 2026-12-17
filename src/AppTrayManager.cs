@@ -1300,7 +1300,7 @@ namespace AppTrayManager
             _btnLang.Click += delegate { ToggleLang(); };
 
             _btnTheme = new ModernButton();
-            _btnTheme.Size = new Size(S(68), S(26));
+            _btnTheme.Size = new Size(S(90), S(26));
             _btnTheme.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             _btnTheme.Click += delegate { ToggleTheme(); };
 
@@ -1642,9 +1642,12 @@ namespace AppTrayManager
 
         private void ToggleTheme()
         {
-            bool nextDark = !UiTheme.IsDark;
-            UiTheme.SetTheme(nextDark);
-            _cfg.Theme = nextDark ? "dark" : "light";
+            string cur = (_cfg.Theme ?? "auto").ToLowerInvariant();
+            if (cur != "auto" && cur != "light" && cur != "dark") cur = "auto";
+            string next = cur == "auto" ? "light" : (cur == "light" ? "dark" : "auto");
+            _cfg.Theme = next;
+            bool dark = next == "dark" || (next == "auto" && UiTheme.DetectSystemDark());
+            UiTheme.SetTheme(dark);
             SaveConfig();
             ApplyThemeAndLang();
         }
@@ -1692,7 +1695,10 @@ namespace AppTrayManager
             }
             if (_btnTheme != null)
             {
-                _btnTheme.Text = UiTheme.IsDark ? UiTheme.T("☀ 浅色", "☀ Light") : UiTheme.T("🌙 深色", "🌙 Dark");
+                string th = (_cfg.Theme ?? "auto").ToLowerInvariant();
+                if (th == "dark") _btnTheme.Text = UiTheme.T("🌙 深色", "🌙 Dark");
+                else if (th == "light") _btnTheme.Text = UiTheme.T("☀ 浅色", "☀ Light");
+                else _btnTheme.Text = UiTheme.T("🌓 跟随系统", "🌓 Auto");
                 _btnTheme.Invalidate();
             }
             if (_btnLang != null)
